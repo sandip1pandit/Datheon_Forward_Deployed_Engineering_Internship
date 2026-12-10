@@ -1,8 +1,14 @@
+﻿import os
 import httpx
 
 from src.core.retry import retry_read_operation
 
-API_BASE_URL = "http://erp-service:8001"
+
+API_BASE_URL = os.getenv(
+    "ERP_API_URL",
+    "http://localhost:8001"
+).rstrip("/")
+
 
 def get_inventory():
     """Retrieve all available inventory products."""
